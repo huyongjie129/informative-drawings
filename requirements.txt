@@ -1,6 +1,8 @@
 numpy>=1.24
 scipy>=1.11
 svgpathtools>=1.6
+matplotlib>=3.7
 ortools>=9.7
+vtracer>=0.6
 elkai>=2.0; platform_system != "Windows"
 pytest>=7.4

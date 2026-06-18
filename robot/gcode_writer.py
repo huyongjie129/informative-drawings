@@ -1,7 +1,15 @@
-"""Emit gcode for an ordered list of strokes.
+"""Emit gcode for an ordered list of strokes — DEPRECATED.
 
-Uses the simple servo-pen convention: M3 = pen down, M5 = pen up.
-G0 = rapid travel (pen up), G1 = controlled feedrate (pen down drawing).
+⚠️ **此文件最初基于双重错误假设**：(1) 用了 M3/M5 当 pen up/down 信号，
+   但线上**激光模式**才用 M3/M5（关激光，非笔）；(2) 线上**真正的 pen 模式**
+   用 Z 轴 lift/drop 而不是 M3/M5。所以这个文件既不对应 laser 也不对应 pen。
+
+请改用：
+- [laser_gcode_writer.py](laser_gcode_writer.py)：对应 sketchnc/lasermove 的激光 NC dialect
+- [pen_gcode_writer.py](pen_gcode_writer.py)：对应 pen_gcode.py 的笔 NC dialect（Z lift/drop + 变 F + dwell）
+
+本文件保留仅用于一处场景：vtracer + 简单"M3/M5 当 pen 控制"的实验性 PoC——
+但**不能上真机**（真机不认这个 dialect）。
 """
 
 from __future__ import annotations
